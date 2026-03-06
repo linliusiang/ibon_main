@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ibon 簽到系統</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <main class="container">
+        <div class="glass-card">
+            <header>
+                <h1>👋 歡迎來到 ibon 簽到系統</h1>
+                <p>請輸入您的姓名完成簽到手續</p>
+            </header>
+
+            <form id="checkInForm">
+                <div class="input-group">
+                    <label for="userName">您的姓名</label>
+                    <input type="text" id="userName" placeholder="請輸入姓名..." required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    <span class="btn-text">確認簽到</span>
+                    <div class="loader hidden"></div>
+                </button>
+            </form>
+
+            <div id="successMessage" class="hidden">
+                <div class="success-icon">✨</div>
+                <h2>簽到成功！</h2>
+                <p>感謝您的參與，<span id="displayUserName"></span></p>
+            </div>
+        </div>
+
+        <!-- Dashboard entry point -->
+        <div class="dashboard-link">
+            <a href="#" id="viewRecordsBtn">查看簽到紀錄</a>
+        </div>
+    </main>
+
+    <!-- Modal for Records -->
+    <div id="recordsModal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>📋 簽到紀錄</h2>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="records-container">
+                <ul id="recordsList">
+                    <!-- Records will be injected here -->
+                </ul>
+            </div>
+            <button class="btn-secondary" id="clearRecordsBtn">清除所有紀錄</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
